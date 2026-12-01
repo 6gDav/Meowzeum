@@ -105,6 +105,12 @@ const Header = () => {
             >
               Community
             </a>
+            <a
+              href="/pages/about"
+              className="text-[#b45309] hover:text-[#d97706] font-medium text-sm transition-colors duration-200"
+            >
+              About
+            </a>
           </nav>
 
           {/* Desktop Action Buttons */}
