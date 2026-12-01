@@ -15,9 +15,9 @@ const registerUserFunc = createServerFn({ method: 'POST' })
             process.env.API_URL ??
             (process.env.NODE_ENV === 'production'
                 ? 'https://meowzeum-api.onrender.com'
-                : process.env.MEOWZEUM_API_URL ?? 'http://127.0.0.1:3001')
+                : process.env.MEOWZEUM_API_URL)
 
-        const INTERNAL_API_KEY = "CC0k/x0lwkYzOzDW6I1jKxqDHRmrYwb7T22oTUhiOYV8FG9P641GRzLRN6C6EDQA"//process.env.INTERNAL_API_KEY
+        const INTERNAL_API_KEY = process.env.INTERNAL_API_KEY
         if (!INTERNAL_API_KEY) {
             throw new Error('INTERNAL_API_KEY is not set')
         }
