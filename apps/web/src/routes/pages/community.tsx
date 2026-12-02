@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Header } from '#/components/webComps/header'
 import {
   createCommunityPost,
   getCommunityPage,
@@ -173,7 +172,6 @@ function Community() {
 
   return (
     <div className="min-h-screen bg-[#fdf6e2] text-stone-800">
-      <Header />
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-8 sm:pt-12">
         <section className="mb-8 rounded-[2rem] bg-gradient-to-br from-[#fffaf0] via-[#fffaf0] to-[#f7e8c7] p-6 shadow-[0_20px_65px_-42px_rgba(120,53,15,0.5)] sm:p-10">
           <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#b45309]">
