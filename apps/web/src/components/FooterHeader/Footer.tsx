@@ -90,7 +90,7 @@ export default function Footer() {
 
             <nav className="flex flex-col items-start gap-2">
                 <h6 className={titleClass}>Licence</h6>
-                <a className={linkClass} href="" target="_blank" rel="noreferrer">MIT (Licence)</a>
+                <a className={linkClass} href="https://opensource.org/license/mit" target="_blank" rel="noreferrer">MIT (Licence)</a>
             </nav>
         </footer>
     );
