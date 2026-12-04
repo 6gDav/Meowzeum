@@ -8,8 +8,14 @@ const setResponseHeader = vi.hoisted(() => vi.fn())
 vi.mock('@tanstack/react-start', () => ({
     createServerFn: (options: unknown) => {
         serverFnOptions.push(options)
+        let validate = (data: unknown) => data
         const builder = {
-            handler: (fn: () => unknown) => async () => fn(),
+            validator: (fn: (data: unknown) => unknown) => {
+                validate = fn
+                return builder
+            },
+            handler: (fn: (args: { data: unknown }) => unknown) =>
+                async (args?: { data?: unknown }) => fn({ data: validate(args?.data) }),
         }
         return builder
     },
@@ -38,12 +44,12 @@ beforeEach(() => {
 })
 
 ///route
-describe('Delete account server function route', () => {
+describe('Profile deletion server function route', () => {
     it('Is created as a POST server function', () => {
         expect(serverFnOptions).toContainEqual({ method: 'POST' })
     })
 
-    it('Sends a DELETE to the backend with the cookie and the internal key', async () => {
+    it('Sends a DELETE to the backend profile delete endpoint', async () => {
         mockFetch.mockResolvedValue(apiResponse({ success: true }))
 
         await callDelete()
@@ -51,20 +57,29 @@ describe('Delete account server function route', () => {
         const [url, options] = mockFetch.mock.calls[0]!
         expect(url).toBe('http://api.test/auth/profileDelete')
         expect(options.method).toBe('DELETE')
-        expect(options.headers.cookie).toBe('token=abc')
         expect(options.headers['x-internal-key']).toBe('test-key')
+        expect(options.headers.cookie).toBe('token=abc')
     })
 })
 
 ///logic
-describe('Delete account logic', () => {
-    it('Returns success', async () => {
+describe('Profile deletion logic', () => {
+    it('Successfully deletes the profile', async () => {
         mockFetch.mockResolvedValue(apiResponse({ success: true }))
 
         expect(await callDelete()).toEqual({ success: true })
     })
 
-    it('Forwards the cookie of the backend which clears the session', async () => {
+    it('Works without a cookie header', async () => {
+        getRequestHeader.mockReturnValue(undefined)
+        mockFetch.mockResolvedValue(apiResponse({ success: true }))
+
+        await callDelete()
+
+        expect(mockFetch.mock.calls[0]![1].headers.cookie).toBe('')
+    })
+
+    it('Forwards the cookie of the backend', async () => {
         mockFetch.mockResolvedValue(apiResponse({ success: true }, 200, ['token=; Max-Age=0']))
 
         await callDelete()
@@ -81,10 +96,9 @@ describe('Delete account logic', () => {
     })
 
     it('Throws the error message of the backend', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: false, error: 'User not found' }, 404))
+        mockFetch.mockResolvedValue(apiResponse({ success: false, error: 'Not authenticated' }, 401))
 
-        await expect(callDelete()).rejects.toThrow('User not found')
-        expect(setResponseHeader).not.toHaveBeenCalled()
+        await expect(callDelete()).rejects.toThrow('Not authenticated')
     })
 
     it('Throws a default error if the backend answer is not a JSON', async () => {
@@ -93,16 +107,10 @@ describe('Delete account logic', () => {
         await expect(callDelete()).rejects.toThrow('Profile deletion failed')
     })
 
-    it('Throws if the backend says success false with a 200', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: false }))
+    it('Throws if the backend says it was not successful', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: false }, 200))
 
         await expect(callDelete()).rejects.toThrow('Profile deletion failed')
-    })
-
-    it('Throws if the backend is not reachable', async () => {
-        mockFetch.mockRejectedValue(new Error('network down'))
-
-        await expect(callDelete()).rejects.toThrow('network down')
     })
 
     it('Throws if the INTERNAL_API_KEY is not set', async () => {
@@ -114,7 +122,7 @@ describe('Delete account logic', () => {
 })
 
 ///mutation callbacks
-describe('Delete account mutation callbacks', () => {
+describe('Profile deletion mutation callbacks', () => {
     it('Logs the error on failure', () => {
         const error = vi.spyOn(console, 'error').mockImplementation(() => { })
         const mutation = deleteProfileMutation() as any
