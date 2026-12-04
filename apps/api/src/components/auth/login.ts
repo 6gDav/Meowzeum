@@ -67,14 +67,17 @@ export async function loginUser(c: Context) {
         return c.json(INVALID_CREDENTIALS, 401);
     }
 
-    // 4) send email
+// 4) send email
     sendEmail({
         to: user.email,
         name: `${user.firstName} ${user.lastName}`,
         title: "New login",
         templateId: process.env.EMAILJS_LOGIN_TEMPLATE_ID,
-        message: `We noticed a new login to your Meowzeum account on ${emilSendTime}. If this was you, there is nothing else to do and you can happily continue browsing the gallery. If you did not log in, please change your password as soon as possible.`,
+        message: `We noticed a new login to your Meowzeum account on ${emilSendTime()}. If this was you, there is nothing else to do and you can happily continue browsing the gallery. If you did not log in, please change your password as soon as possible.`,
     }).catch((err) => console.error("Login email failed:", err));
+
+    return createSessionResponse(c, user);
+}
 
     return createSessionResponse(c, user);
 }

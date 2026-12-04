@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PagesAboutRouteImport } from './routes/pages/about'
 import { Route as PagesAuthRouteImport } from './routes/pages/auth'
+import { Route as PagesCommunityRouteImport } from './routes/pages/community'
 import { Route as PagesGalleryRouteImport } from './routes/pages/gallery'
 import { Route as PagesProfileRouteImport } from './routes/pages/profile'
 import { Route as PagesWelcomePageRouteImport } from './routes/pages/welcomePage'
@@ -20,9 +22,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesAboutRoute = PagesAboutRouteImport.update({
+  id: '/pages/about',
+  path: '/pages/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesAuthRoute = PagesAuthRouteImport.update({
   id: '/pages/auth',
   path: '/pages/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesCommunityRoute = PagesCommunityRouteImport.update({
+  id: '/pages/community',
+  path: '/pages/community',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagesGalleryRoute = PagesGalleryRouteImport.update({
@@ -43,14 +55,18 @@ const PagesWelcomePageRoute = PagesWelcomePageRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pages/about': typeof PagesAboutRoute
   '/pages/auth': typeof PagesAuthRoute
+  '/pages/community': typeof PagesCommunityRoute
   '/pages/gallery': typeof PagesGalleryRoute
   '/pages/profile': typeof PagesProfileRoute
   '/pages/welcomePage': typeof PagesWelcomePageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pages/about': typeof PagesAboutRoute
   '/pages/auth': typeof PagesAuthRoute
+  '/pages/community': typeof PagesCommunityRoute
   '/pages/gallery': typeof PagesGalleryRoute
   '/pages/profile': typeof PagesProfileRoute
   '/pages/welcomePage': typeof PagesWelcomePageRoute
@@ -58,7 +74,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/pages/about': typeof PagesAboutRoute
   '/pages/auth': typeof PagesAuthRoute
+  '/pages/community': typeof PagesCommunityRoute
   '/pages/gallery': typeof PagesGalleryRoute
   '/pages/profile': typeof PagesProfileRoute
   '/pages/welcomePage': typeof PagesWelcomePageRoute
@@ -67,21 +85,27 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/pages/about'
     | '/pages/auth'
+    | '/pages/community'
     | '/pages/gallery'
     | '/pages/profile'
     | '/pages/welcomePage'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/pages/about'
     | '/pages/auth'
+    | '/pages/community'
     | '/pages/gallery'
     | '/pages/profile'
     | '/pages/welcomePage'
   id:
     | '__root__'
     | '/'
+    | '/pages/about'
     | '/pages/auth'
+    | '/pages/community'
     | '/pages/gallery'
     | '/pages/profile'
     | '/pages/welcomePage'
@@ -89,7 +113,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PagesAboutRoute: typeof PagesAboutRoute
   PagesAuthRoute: typeof PagesAuthRoute
+  PagesCommunityRoute: typeof PagesCommunityRoute
   PagesGalleryRoute: typeof PagesGalleryRoute
   PagesProfileRoute: typeof PagesProfileRoute
   PagesWelcomePageRoute: typeof PagesWelcomePageRoute
@@ -104,11 +130,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pages/about': {
+      id: '/pages/about'
+      path: '/pages/about'
+      fullPath: '/pages/about'
+      preLoaderRoute: typeof PagesAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/auth': {
       id: '/pages/auth'
       path: '/pages/auth'
       fullPath: '/pages/auth'
       preLoaderRoute: typeof PagesAuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/community': {
+      id: '/pages/community'
+      path: '/pages/community'
+      fullPath: '/pages/community'
+      preLoaderRoute: typeof PagesCommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pages/gallery': {
@@ -137,7 +177,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PagesAboutRoute: PagesAboutRoute,
   PagesAuthRoute: PagesAuthRoute,
+  PagesCommunityRoute: PagesCommunityRoute,
   PagesGalleryRoute: PagesGalleryRoute,
   PagesProfileRoute: PagesProfileRoute,
   PagesWelcomePageRoute: PagesWelcomePageRoute,
