@@ -9,8 +9,6 @@ import { emilSendTime } from "./helper/getCurretnTime";
 //secure dummy hash
 const DUMMY_HASH = await Bun.password.hash("dummy-password-for-timing");
 
-const INVALID_CREDENTIALS = { success: false, error: "Invalid email or password" };
-
 export async function loginUser(c: Context) {
     // 1) Validate schema
     let body: unknown;
@@ -58,13 +56,18 @@ export async function loginUser(c: Context) {
         }
     } catch (err) {
         console.error("loginUser DB error:", err);
-        return c.json({ success: false, error: "Internal server error" }, 500);
+        return c.json({ success: false, error: "Internal server error: "+err }, 500);
+    }
+
+    if (!user)
+    {
+        console.error("user is not found");
     }
 
     // 3) Argon2 verify 
     const passwordOk = await Bun.password.verify(password, user?.password_hash ?? DUMMY_HASH);
     if (!user || !passwordOk) {
-        return c.json(INVALID_CREDENTIALS, 401);
+        return c.json({ success: false, error: "Invalid email or password" }, 401);
     }
 
     // 4) send email

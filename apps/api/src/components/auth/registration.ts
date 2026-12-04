@@ -12,8 +12,8 @@ const DEFAULT_PICTURE = new Uint8Array(
     await Bun.file(avatarPath).arrayBuffer(),
 );
 
-export async function registrateUser(c: Context) {
-    // 1) Validate Schema
+export async function registerUser(c: Context) {
+    // 1) Validate Schenma
     let body: unknown;
     try {
         body = await c.req.json();
