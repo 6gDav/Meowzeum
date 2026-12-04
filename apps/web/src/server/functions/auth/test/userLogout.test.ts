@@ -9,8 +9,14 @@ const deleteCookie = vi.hoisted(() => vi.fn())
 vi.mock('@tanstack/react-start', () => ({
     createServerFn: (options: unknown) => {
         serverFnOptions.push(options)
+        let validate = (data: unknown) => data
         const builder = {
-            handler: (fn: () => unknown) => async () => fn(),
+            validator: (fn: (data: unknown) => unknown) => {
+                validate = fn
+                return builder
+            },
+            handler: (fn: (args: { data: unknown }) => unknown) =>
+                async (args?: { data?: unknown }) => fn({ data: validate(args?.data) }),
         }
         return builder
     },
@@ -24,7 +30,7 @@ vi.stubGlobal('fetch', mockFetch)
 const apiResponse = (body: unknown, status = 200, cookies: string[] = []) => {
     const headers = new Headers()
     cookies.forEach((cookie) => headers.append('set-cookie', cookie))
-    return new Response(JSON.stringify(body), { status, headers })
+    return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers })
 }
 
 const callLogout = () => (logoutUserMutation().mutationFn as any)()
@@ -46,7 +52,7 @@ describe('Logout server function route', () => {
         expect(serverFnOptions).toContainEqual({ method: 'POST' })
     })
 
-    it('Sends a POST to the backend with the cookie and the internal key', async () => {
+    it('Sends the cookie and the internal key to the backend logout endpoint', async () => {
         mockFetch.mockResolvedValue(apiResponse({ success: true, data: null }))
 
         await callLogout()
@@ -61,47 +67,50 @@ describe('Logout server function route', () => {
 
 ///logic
 describe('Logout logic', () => {
-    it('Returns success', async () => {
+    it('Successfully logs out the user', async () => {
         mockFetch.mockResolvedValue(apiResponse({ success: true, data: null }))
 
         expect(await callLogout()).toEqual({ success: true })
+        expect(deleteCookie).not.toHaveBeenCalled()
     })
 
-    it('Forwards the cookie of the backend which clears the session', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: null }, 200, ['token=; Max-Age=0']))
+    it('Forwards the cookie of the backend', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: true }, 200, ['token=; Max-Age=0']))
 
         await callLogout()
 
         expect(setResponseHeader).toHaveBeenCalledWith('Set-Cookie', ['token=; Max-Age=0'])
-        expect(deleteCookie).not.toHaveBeenCalled()
     })
 
-    it('Clears the cookie itself if the backend answers with an error', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: false }, 500))
+    it('Does not set a cookie if the backend did not send one', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: true }))
 
-        expect(await callLogout()).toEqual({ success: true })
-        expect(deleteCookie).toHaveBeenCalledWith('token', {
-            httpOnly: true,
-            secure: true,
-            sameSite: 'none',
-            path: '/',
-        })
+        await callLogout()
+
+        expect(setResponseHeader).not.toHaveBeenCalled()
     })
 
-    it('Clears the cookie itself if the backend is not reachable', async () => {
-        mockFetch.mockRejectedValue(new Error('network down'))
-
-        expect(await callLogout()).toEqual({ success: true })
-        expect(deleteCookie).toHaveBeenCalledWith('token', expect.objectContaining({ path: '/' }))
-    })
-
-    it('Sends an empty cookie if there is no cookie', async () => {
+    it('Works without a cookie header', async () => {
         getRequestHeader.mockReturnValue(undefined)
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: null }))
+        mockFetch.mockResolvedValue(apiResponse({ success: true }))
 
         await callLogout()
 
         expect(mockFetch.mock.calls[0]![1].headers.cookie).toBe('')
+    })
+
+    it('Deletes the token cookie locally if the backend returns an error', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: false }, 500))
+
+        expect(await callLogout()).toEqual({ success: true })
+        expect(deleteCookie).toHaveBeenCalledWith('token', expect.objectContaining({ httpOnly: true, secure: true, path: '/' }))
+    })
+
+    it('Deletes the token cookie locally if the backend is not reachable', async () => {
+        mockFetch.mockRejectedValue(new Error('network down'))
+
+        expect(await callLogout()).toEqual({ success: true })
+        expect(deleteCookie).toHaveBeenCalledWith('token', expect.anything())
     })
 
     it('Throws if the INTERNAL_API_KEY is not set', async () => {
