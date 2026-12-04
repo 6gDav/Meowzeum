@@ -78,6 +78,3 @@ export async function loginUser(c: Context) {
 
     return createSessionResponse(c, user);
 }
-
-    return createSessionResponse(c, user);
-}
