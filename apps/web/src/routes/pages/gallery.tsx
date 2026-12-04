@@ -14,7 +14,7 @@ function GetFeaturedCat() {
 
     async function loadCatImage() {
       try {
-        const response = await fetch('http://localhost:3001/get-a-cat-image', {
+        const response = await fetch('https://meowzeum-api.onrender.com/get-a-cat-image', {
           signal: controller.signal,
         })
 
