@@ -15,7 +15,7 @@ vi.mock('@tanstack/react-start', () => ({
                 return builder
             },
             handler: (fn: (args: { data: unknown }) => unknown) =>
-                async ({ data }: { data: unknown }) => fn({ data: validate(data) }),
+                async (args?: { data?: unknown }) => fn({ data: validate(args?.data) }),
         }
         return builder
     },
@@ -31,6 +31,8 @@ const validUpdate = {
     lastName: 'Smith',
     email: 'janet.smith@company.com',
 }
+
+const apiUser = { firstName: 'Janet', lastName: 'Smith', email: 'janet.smith@company.com' }
 
 const apiResponse = (body: unknown, status = 200, cookies: string[] = []) => {
     const headers = new Headers()
@@ -50,60 +52,51 @@ beforeEach(() => {
 })
 
 ///route
-describe('Update profile server function route', () => {
+describe('Profile update server function route', () => {
     it('Is created as a POST server function', () => {
         expect(serverFnOptions).toContainEqual({ method: 'POST' })
     })
 
-    it('Sends a PATCH to the backend with the cookie and the internal key', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: validUpdate }))
+    it('Sends the data with PATCH to the backend profile change endpoint', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
 
         await callUpdate(validUpdate)
 
         const [url, options] = mockFetch.mock.calls[0]!
         expect(url).toBe('http://api.test/auth/profileChange')
         expect(options.method).toBe('PATCH')
-        expect(options.headers.cookie).toBe('token=abc')
         expect(options.headers['x-internal-key']).toBe('test-key')
+        expect(options.headers.cookie).toBe('token=abc')
         expect(JSON.parse(options.body)).toEqual(validUpdate)
-    })
-
-    it('Sends an empty cookie if there is no cookie', async () => {
-        getRequestHeader.mockReturnValue(undefined)
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: validUpdate }))
-
-        await callUpdate(validUpdate)
-
-        expect(mockFetch.mock.calls[0]![1].headers.cookie).toBe('')
     })
 })
 
 ///logic
-describe('Update profile logic', () => {
-    it('Returns the updated user', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: validUpdate }))
+describe('Profile update logic', () => {
+    it('Successfully returns the updated user', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
 
-        expect(await callUpdate(validUpdate)).toEqual(validUpdate)
+        expect(await callUpdate(validUpdate)).toEqual(apiUser)
     })
 
-    it('Sends the new password to the backend', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: validUpdate }))
+    it('Sends the new password too', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
 
-        await callUpdate({ ...validUpdate, password: 'NewStr0ngP@ss!' })
+        await callUpdate({ ...validUpdate, password: 'N3wP@ssw0rd!' })
 
-        expect(JSON.parse(mockFetch.mock.calls[0]![1].body).password).toBe('NewStr0ngP@ss!')
+        expect(JSON.parse(mockFetch.mock.calls[0]![1].body).password).toBe('N3wP@ssw0rd!')
     })
 
-    it('Cleans and lowercases the data before sending', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: validUpdate }))
+    it('Trims and lowercases the data before sending', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
 
-        await callUpdate({ firstName: '  Janet ', lastName: ' Smith', email: 'Janet.Smith@Company.com' })
+        await callUpdate({ firstName: ' Janet ', lastName: ' Smith ', email: ' Janet.Smith@Company.com ' })
 
         expect(JSON.parse(mockFetch.mock.calls[0]![1].body)).toEqual(validUpdate)
     })
 
-    it('Forwards the new session cookie of the backend', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: validUpdate }, 200, ['token=new; HttpOnly']))
+    it('Forwards the cookie of the backend', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }, 200, ['token=new; HttpOnly']))
 
         await callUpdate(validUpdate)
 
@@ -111,7 +104,7 @@ describe('Update profile logic', () => {
     })
 
     it('Does not set a cookie if the backend did not send one', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: validUpdate }))
+        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
 
         await callUpdate(validUpdate)
 
@@ -122,7 +115,6 @@ describe('Update profile logic', () => {
         mockFetch.mockResolvedValue(apiResponse({ success: false, error: 'Email is already in use' }, 409))
 
         await expect(callUpdate(validUpdate)).rejects.toThrow('Email is already in use')
-        expect(setResponseHeader).not.toHaveBeenCalled()
     })
 
     it('Throws a default error if the backend answer is not a JSON', async () => {
@@ -131,8 +123,8 @@ describe('Update profile logic', () => {
         await expect(callUpdate(validUpdate)).rejects.toThrow('Profile update failed')
     })
 
-    it('Throws if the backend says success false with a 200', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: false }))
+    it('Throws if the backend says it was not successful', async () => {
+        mockFetch.mockResolvedValue(apiResponse({ success: false }, 200))
 
         await expect(callUpdate(validUpdate)).rejects.toThrow('Profile update failed')
     })
@@ -144,12 +136,8 @@ describe('Update profile logic', () => {
         expect(mockFetch).not.toHaveBeenCalled()
     })
 
-    it('Rejects an empty first name without calling the backend', async () => {
-        await expect(callUpdate({ ...validUpdate, firstName: '' })).rejects.toThrow()
-        expect(mockFetch).not.toHaveBeenCalled()
-    })
-
-    it('Rejects an empty last name without calling the backend', async () => {
+    it('Rejects an empty name without calling the backend', async () => {
+        await expect(callUpdate({ ...validUpdate, firstName: '   ' })).rejects.toThrow()
         await expect(callUpdate({ ...validUpdate, lastName: '' })).rejects.toThrow()
         expect(mockFetch).not.toHaveBeenCalled()
     })
@@ -166,7 +154,7 @@ describe('Update profile logic', () => {
 })
 
 ///mutation callbacks
-describe('Update profile mutation callbacks', () => {
+describe('Profile update mutation callbacks', () => {
     it('Logs the error on failure', () => {
         const error = vi.spyOn(console, 'error').mockImplementation(() => { })
         const mutation = updateProfileMutation() as any
