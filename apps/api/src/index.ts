@@ -13,10 +13,13 @@ type Variables = {
 
 export const app = new Hono<{ Variables: Variables }>()
 
-app.use('*', cors({
+const publicCors = cors({
   origin: '*',
   allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-}))
+})
+
+// the auth routes have their own cors
+app.use('*', (c, next) => c.req.path.startsWith('/auth') ? next() : publicCors(c, next))
 app.use('*', logger())
 
 app.onError((err, c) => {
@@ -32,7 +35,7 @@ app.route('/', catImagesRouter)     // :: /get-a-cat-image => http://localhost:3
 app.route('/', catInfoRouter)       // :: /get-a-cat-info/:name => http://localhost:3001/get-a-cat-info/Ragdoll
 app.route('/', catInfoDetailRouter) // :: /get-a-cat-info-datail/get-all-names/ => http://localhost:3001/get-a-cat-info-datail/get-all-names/
                                     // :: //get-a-cat-info-datail/:name/:datail => http://localhost:3001/get-a-cat-info-datail/Ragdoll/lifespan
-app.route('/', authRouter)
+app.route('/auth', authRouter)  // :: /auth/login => http://localhost:3001/auth/login
 app.route('/', createCommunityRouter())
 
 const port = parseInt(process.env.PORT || '3001')

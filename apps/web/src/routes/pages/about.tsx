@@ -121,7 +121,7 @@ function About() {
               <h2 className="mt-2 font-serif text-3xl font-bold">Ready to meet your new favorite?</h2>
             </div>
             <Link
-              to="/pages/gallery"
+              to="/pages/community"
               className="shrink-0 rounded-full bg-[#fffaf0] px-6 py-3 text-sm font-extrabold text-[#713f12] transition hover:bg-[#f7e8c7]"
             >
               Browse cats

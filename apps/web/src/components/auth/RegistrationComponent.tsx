@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useRouter } from '@tanstack/react-router'
+import { Link, useNavigate, useRouter } from '@tanstack/react-router'
 import { RegistrationInputSchema } from '@Meowzeum/shared-types'
 import { registerUserMutation } from '#/server/functions/auth/userRegistration'
 import { styles } from '../CommonInterfaces'
@@ -21,8 +21,10 @@ function RegistrationComponent({
 
     const mutationRegistration = useMutation({
         ...registerUserMutation(),
-        onSuccess: async () => {
-            queryClient.removeQueries({ queryKey: ['currentUser'] })
+        onSuccess: async (result) => {
+            if (!result.ok) return
+
+            queryClient.setQueryData(['currentUser'], result.user)
             await router.invalidate()
             await navigate({ to: '/pages/welcomePage' })
         },
@@ -187,13 +189,6 @@ function RegistrationComponent({
                     </p>
                 </div>
 
-                {/* Server error (e.g. "Email already registered") */}
-                {mutationRegistration.isError && (
-                    <p id="r-form-err" role="alert" className={errorClasses}>
-                        {mutationRegistration.error.message}
-                    </p>
-                )}
-
                 {/* Submit */}
                 <button
                     type="submit"
@@ -202,6 +197,23 @@ function RegistrationComponent({
                 >
                     {mutationRegistration.isPending ? 'Creating account…' : 'Registration'}
                 </button>
+
+                {mutationRegistration.data && !mutationRegistration.data.ok && (
+                    <p role="alert" className="text-sm font-semibold text-red-700">
+                        {mutationRegistration.data.error}
+                    </p>
+                )}
+                {mutationRegistration.isError && (
+                    <p role="alert" className="text-sm font-semibold text-red-700">
+                        Unexpected server error. Please try again.
+                    </p>
+                )}
+                {mutationRegistration.data?.ok && (
+                    <p role="status" className="text-sm font-semibold text-green-800">
+                        Account created.{' '}
+                        <Link to="/pages/welcomePage" className="underline">Return to the community</Link>
+                    </p>
+                )}
 
                 <p className="text-center text-sm text-stone-600 pt-2">
                     Already have an account?{' '}

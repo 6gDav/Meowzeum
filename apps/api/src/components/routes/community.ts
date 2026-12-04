@@ -1,7 +1,6 @@
 import { Hono, type Context } from 'hono'
 import { getSessionUser } from '../auth/helper/getSession'
 import { turso } from '../auth/helper/tursoClient.ts'
-import { use } from 'hono/jsx'
 
 /*type PostRow = {
     id: string

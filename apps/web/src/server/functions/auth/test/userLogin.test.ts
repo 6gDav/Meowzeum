@@ -30,7 +30,7 @@ const validLogin = {
     password: 'Str0ngP@ssw0rd!',
 }
 
-const apiUser = { id: 3, firstName: 'Jane', lastName: 'Doe', email: validLogin.email }
+const apiUser = { firstName: 'Jane', lastName: 'Doe', email: validLogin.email }
 
 const apiResponse = (body: unknown, status = 200, cookies: string[] = []) => {
     const headers = new Headers()

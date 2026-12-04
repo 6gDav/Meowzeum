@@ -23,24 +23,74 @@ export default function Footer() {
                     Meowzeum on Github
                 </a>
             </aside>
+            <nav className="flex flex-col items-start gap-3">
+                <h6 className={titleClass}>Contributors</h6>
 
-            <nav className="flex flex-col items-start gap-2">
-                <h6 className={titleClass}>Services</h6>
-                <a className={linkClass} href="#" target="_blank" rel="noreferrer">Frontend Code</a>
-                <a className={linkClass} href="#" target="_blank" rel="noreferrer">Backend Code</a>
-                <a className={linkClass} href="#" title="A bit above">Read Documentation Here</a>
+                <div className="flex flex-col gap-3 py-1">
+                    <a
+                        href="https://github.com/6gDav"
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="6gDav"
+                        className="group flex items-center gap-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1.5"
+                    >
+                        <img
+                            src="https://github.com/6gDav.png?size=128"
+                            alt="6gDav"
+                            className="h-8 w-8 shrink-0 rounded-full object-cover bg-[#78350f] ring-2 ring-[#b45309] group-hover:ring-[#fdf6e2] group-hover:scale-105 shadow-md transition-all duration-300"
+                        />
+                        <span className="text-base font-semibold text-[#fdf6e2] group-hover:text-[#fbbf24] transition-colors duration-200">
+                            @6gDav
+                        </span>
+                    </a>
+
+                    <a
+                        href="https://github.com/strwastaken"
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="strwastaken"
+                        className="group flex items-center gap-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1.5"
+                    >
+                        <img
+                            src="https://github.com/strwastaken.png?size=128"
+                            alt="strwastaken"
+                            className="h-8 w-8 shrink-0 rounded-full object-cover bg-[#78350f] ring-2 ring-[#b45309] group-hover:ring-[#fdf6e2] group-hover:scale-105 shadow-md transition-all duration-300"
+                        />
+                        <span className="text-base font-semibold text-[#fdf6e2] group-hover:text-[#fbbf24] transition-colors duration-200">
+                            @strwastaken
+                        </span>
+                    </a>
+
+                    <a
+                        href="https://github.com/RedstoneGyerek"
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="RedstoneGyerek"
+                        className="group flex items-center gap-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1.5"
+                    >
+                        <img
+                            src="https://github.com/RedstoneGyerek.png?size=128"
+                            alt="RedstoneGyerek"
+                            className="h-8 w-8 shrink-0 rounded-full object-cover bg-[#78350f] ring-2 ring-[#b45309] group-hover:ring-[#fdf6e2] group-hover:scale-105 shadow-md transition-all duration-300"
+                        />
+                        <span className="text-base font-semibold text-[#fdf6e2] group-hover:text-[#fbbf24] transition-colors duration-200">
+                            @RedstoneGyerek
+                        </span>
+                    </a>
+                </div>
             </nav>
 
             <nav className="flex flex-col items-start gap-2">
                 <h6 className={titleClass}>Programming Tools</h6>
-                <a className={linkClass} href="#" target="_blank" rel="noreferrer">Design (Tailwind CSS)</a>
-                <a className={linkClass} href="#" target="_blank" rel="noreferrer">Design (CSS)</a>
-                <a className={linkClass} href="#" target="_blank" rel="noreferrer">Framework (React)</a>
+                <a className={linkClass} href="https://tailwindcss.com/" target="_blank" rel="noreferrer">Design (Tailwind CSS)</a>
+                <a className={linkClass} href="https://tanstack.com/start/latest" target="_blank" rel="noreferrer">Meta Framework (TanStack Start)</a>
+                <a className={linkClass} href="https://react.dev/" target="_blank" rel="noreferrer">Frontend (React)</a>
+                <a className={linkClass} href="https://hono.dev/" target="_blank" rel="noreferrer">Backend (Hono)</a>
             </nav>
 
             <nav className="flex flex-col items-start gap-2">
                 <h6 className={titleClass}>Licence</h6>
-                <a className={linkClass} href="" target="_blank" rel="noreferrer">MIT (Licence)</a>
+                <a className={linkClass} href="https://opensource.org/license/mit" target="_blank" rel="noreferrer">MIT (Licence)</a>
             </nav>
         </footer>
     );
