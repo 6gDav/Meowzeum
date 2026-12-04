@@ -19,8 +19,10 @@ export default function LoginComponents({
 
     const mutationLogin = useMutation({
         ...loginUserMutation(),
-        onSuccess: async (user) => {
-            queryClient.setQueryData(['currentUser'], user)
+        onSuccess: async (result) => {
+            if (!result.ok) return
+
+            queryClient.setQueryData(['currentUser'], result.user)
             await router.invalidate()
             await navigate({ to: '/pages/welcomePage' })
         },
@@ -91,13 +93,6 @@ export default function LoginComponents({
                     <p id="l-pass-err" role="alert" className={errorClasses}></p>
                 </div>
 
-                {/* Server error (wrong credentials, etc.) */}
-                {mutationLogin.isError && (
-                    <p role="alert" className={errorClasses}>
-                        {mutationLogin.error.message}
-                    </p>
-                )}
-
                 {/* Submit */}
                 <button
                     type="submit"
@@ -106,12 +101,17 @@ export default function LoginComponents({
                 >
                     {mutationLogin.isPending ? 'Logging in…' : 'Login'}
                 </button>
-                {mutationLogin.isError && (
+                {mutationLogin.data && !mutationLogin.data.ok && (
                     <p role="alert" className="text-sm font-semibold text-red-700">
-                        {mutationLogin.error.message}
+                        {mutationLogin.data.error}
                     </p>
                 )}
-                {mutationLogin.isSuccess && (
+                {mutationLogin.isError && (
+                    <p role="alert" className="text-sm font-semibold text-red-700">
+                        Unexpected server error. Please try again.
+                    </p>
+                )}
+                {mutationLogin.data?.ok && (
                     <p role="status" className="text-sm font-semibold text-green-800">
                         You are signed in.{' '}
                         <Link to="/pages/welcomePage" className="underline">Return to the community</Link>

@@ -3,9 +3,13 @@ import { setResponseHeader } from '@tanstack/react-start/server'
 import { mutationOptions } from '@tanstack/react-query'
 import { LoginInputSchema, SessionJWTSchema, type LoginInput, type SessionJWT } from '@Meowzeum/shared-types'
 
+type LoginResult =
+    | { ok: true; user: SessionJWT }
+    | { ok: false; error: string }
+
 const loginUserFunc = createServerFn({ method: 'POST' })
     .validator((data: LoginInput) => LoginInputSchema.parse(data))
-    .handler(async ({ data }): Promise<SessionJWT> => {
+    .handler(async ({ data }): Promise<LoginResult> => {
         const API_URL =
             process.env.API_URL ??
             (process.env.NODE_ENV === 'production'
@@ -39,25 +43,22 @@ const loginUserFunc = createServerFn({ method: 'POST' })
             throw new Error(`Login API returned a non-JSON response (HTTP ${res.status}, ${contentType})`)
         }
 
-        //console.log('Server response:', json)
-
         if (!res.ok || !json?.success) {
-            throw new Error(json?.error ?? 'Login failed')
+            return {
+                ok: false,
+                error: json?.error ?? 'Invalid email or password',
+            }
         }
 
         const cookies = res.headers.getSetCookie()
         if (cookies.length) setResponseHeader('Set-Cookie', cookies)
 
-        return SessionJWTSchema.parse(json.data)
-})
+        return {
+            ok: true,
+            user: SessionJWTSchema.parse(json.data),
+        }
+    })
 
 export const loginUserMutation = () => mutationOptions({
     mutationFn: (data: LoginInput) => loginUserFunc({ data }),
-    onSuccess: (responseData, variables) => {
-        console.log('Server response:', responseData.firstName)
-        console.log('Sent email:', variables.email)
-    },
-    onError: (error, variables) => {
-        console.error('Unsuccesfull login:', variables.email, error)
-    }
 })
