@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest'
 import { render, cleanup, screen } from '@testing-library/react'
-import Footer from './Footer'
+import Footer from '../FooterHeader/Footer'
 
 afterEach(() => {
   cleanup()

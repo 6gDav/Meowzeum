@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, cleanup, act } from '@testing-library/react'
-import CursorWatchingCat, { CursorWatchingCat as NamedCat } from './catEye'
+import CursorWatchingCat, { CursorWatchingCat as NamedCat } from '../catEye/catEye'
 
 const renderCat = (className?: string) => {
   const { container } = render(<CursorWatchingCat className={className} />)

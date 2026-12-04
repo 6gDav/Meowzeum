@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { Header } from '#/components/webComps/header'
 
 export const Route = createFileRoute('/pages/about')({
   component: About,
@@ -8,7 +7,6 @@ export const Route = createFileRoute('/pages/about')({
 function About() {
   return (
     <div className="min-h-screen bg-[#fdf6e2] text-stone-800">
-      <Header />
       <main>
         <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:py-24">
           <div>
@@ -26,7 +24,7 @@ function About() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/pages/home"
+                to="/"
                 className="rounded-full bg-[#d97706] px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-[#b45309]/15 transition hover:-translate-y-0.5 hover:bg-[#b45309]"
               >
                 Explore the collection
@@ -123,7 +121,7 @@ function About() {
               <h2 className="mt-2 font-serif text-3xl font-bold">Ready to meet your new favorite?</h2>
             </div>
             <Link
-              to="/pages/home"
+              to="/"
               className="shrink-0 rounded-full bg-[#fffaf0] px-6 py-3 text-sm font-extrabold text-[#713f12] transition hover:bg-[#f7e8c7]"
             >
               Browse cats

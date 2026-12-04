@@ -1,7 +1,7 @@
 import React from 'react'
 import { styles, type ComponetsFormProps } from '../CommonInterfaces'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useRouter } from '@tanstack/react-router'
+import { Link, useNavigate, useRouter } from '@tanstack/react-router'
 import { loginUserMutation } from '#/server/functions/auth/userLogin'
 
 export default function LoginComponents({
@@ -114,7 +114,7 @@ export default function LoginComponents({
                 {mutationLogin.isSuccess && (
                     <p role="status" className="text-sm font-semibold text-green-800">
                         You are signed in.{' '}
-                        <Link to="/pages/community" className="underline">Return to the community</Link>
+                        <Link to="/pages/welcomePage" className="underline">Return to the community</Link>
                     </p>
                 )}
 
