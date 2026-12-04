@@ -67,7 +67,7 @@ export async function loginUser(c: Context) {
         return c.json(INVALID_CREDENTIALS, 401);
     }
 
-// 4) send email
+    // 4) send email
     sendEmail({
         to: user.email,
         name: `${user.firstName} ${user.lastName}`,

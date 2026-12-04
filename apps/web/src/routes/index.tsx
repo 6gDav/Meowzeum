@@ -24,6 +24,12 @@ function Home() {
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
           <Link
+            to="/pages/gallery"
+            className="rounded-full bg-[#d97706] px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-[#b45309]/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#92400e] hover:shadow-lg hover:shadow-[#b45309]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
+          >
+            Visit the Gallery
+          </Link>
+          <Link
             to="/pages/auth"
             className="rounded-full border border-[#d97706]/40 bg-white/70 px-6 py-3 text-sm font-extrabold text-[#b45309] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
           >

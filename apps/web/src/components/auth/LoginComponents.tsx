@@ -1,7 +1,7 @@
 import React from 'react'
 import { styles, type ComponetsFormProps } from '../CommonInterfaces'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Link, useNavigate, useRouter } from '@tanstack/react-router'
+import { useNavigate, useRouter } from '@tanstack/react-router'
 import { loginUserMutation } from '#/server/functions/auth/userLogin'
 
 export default function LoginComponents({
@@ -19,10 +19,8 @@ export default function LoginComponents({
 
     const mutationLogin = useMutation({
         ...loginUserMutation(),
-        onSuccess: async (result) => {
-            if (!result.ok) return
-
-            queryClient.setQueryData(['currentUser'], result.user)
+        onSuccess: async (user) => {
+            queryClient.setQueryData(['currentUser'], user)
             await router.invalidate()
             await navigate({ to: '/pages/welcomePage' })
         },
@@ -93,6 +91,13 @@ export default function LoginComponents({
                     <p id="l-pass-err" role="alert" className={errorClasses}></p>
                 </div>
 
+                {/* Server error (wrong credentials, etc.) */}
+                {mutationLogin.isError && (
+                    <p role="alert" className={errorClasses}>
+                        {mutationLogin.error.message}
+                    </p>
+                )}
+
                 {/* Submit */}
                 <button
                     type="submit"
@@ -101,20 +106,15 @@ export default function LoginComponents({
                 >
                     {mutationLogin.isPending ? 'Logging in…' : 'Login'}
                 </button>
-                {mutationLogin.data && !mutationLogin.data.ok && (
-                    <p role="alert" className="text-sm font-semibold text-red-700">
-                        {mutationLogin.data.error}
-                    </p>
-                )}
                 {mutationLogin.isError && (
                     <p role="alert" className="text-sm font-semibold text-red-700">
-                        Unexpected server error. Please try again.
+                        {mutationLogin.error.message}
                     </p>
                 )}
-                {mutationLogin.data?.ok && (
+                {mutationLogin.isSuccess && (
                     <p role="status" className="text-sm font-semibold text-green-800">
                         You are signed in.{' '}
-                        <Link to="/pages/welcomePage" className="underline">Return to the community</Link>
+                        <Link to="/pages/community" className="underline">Return to the community</Link>
                     </p>
                 )}
 
