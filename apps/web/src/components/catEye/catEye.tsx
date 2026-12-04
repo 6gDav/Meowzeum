@@ -28,7 +28,6 @@ export const CursorWatchingCat: React.FC<CursorWatchingCatProps> = ({
       if (!svgRef.current) return;
 
       const rect = svgRef.current.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
       // Convert screen mouse coordinates into the 400x400 SVG viewBox space
       const scaleX = 400 / rect.width;
       const scaleY = 400 / rect.height;

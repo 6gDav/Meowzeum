@@ -16,11 +16,11 @@ export default function Footer() {
                 />
                 <a
                     className={`${linkClass} font-medium`}
-                    href="https://github.com/6gDav/Meowzeum"
+                    href="https://github.com/6gDav"
                     target="_blank"
                     rel="noreferrer"
                 >
-                    Meowzeum on Github
+                    Meowzeum team
                 </a>
             </aside>
 

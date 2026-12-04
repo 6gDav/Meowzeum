@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseHeader } from '@tanstack/react-start/server'
 import { mutationOptions } from '@tanstack/react-query'
-import { LoginInputSchema, SessionJWTSchema, type LoginInput, type SessionJWT } from '@Meowzeum/shared-types'
+import { LoginInputSchema, type LoginInput, type SessionJWT } from '@Meowzeum/shared-types'
 
 
 const loginUserFunc = createServerFn({ method: 'POST' })
@@ -27,20 +27,7 @@ const loginUserFunc = createServerFn({ method: 'POST' })
             body: JSON.stringify(data),
         })
 
-        const responseText = await res.text()
-        let json: { success?: boolean; error?: string; data?: unknown }
-        try {
-            json = JSON.parse(responseText)
-        } catch {
-            const contentType = res.headers.get('content-type') ?? 'unknown'
-            console.error('Login API returned a non-JSON response:', {
-                status: res.status,
-                contentType,
-            })
-            throw new Error(`Login API returned a non-JSON response (HTTP ${res.status}, ${contentType})`)
-        }
-
-        //console.log('Server response:', json)
+        const json = await res.json().catch(() => null)
 
         if (!res.ok || !json?.success) {
             throw new Error(json?.error ?? 'Login failed')
@@ -49,16 +36,17 @@ const loginUserFunc = createServerFn({ method: 'POST' })
         const cookies = res.headers.getSetCookie()
         if (cookies.length) setResponseHeader('Set-Cookie', cookies)
 
-        return SessionJWTSchema.parse(json.data)
-})
+        return json.data
+    })
 
-export const loginUserMutation = () => mutationOptions({
-    mutationFn: (data: LoginInput) => loginUserFunc({ data }),
-    onSuccess: (responseData, variables) => {
-        console.log('Server response:', responseData.firstName)
-        console.log('Sent email:', variables.email)
-    },
-    onError: (error, variables) => {
-        console.error('Unsuccesfull login:', variables.email, error)
-    }
-})
+export const loginUserMutation = () =>
+    mutationOptions({
+        mutationFn: (data: LoginInput) => loginUserFunc({ data }),
+        onSuccess: (responseData, variables) => {
+            console.log('Server response:', responseData.firstName)
+            console.log('Sent email:', variables.email)
+        },
+        onError: (error, variables) => {
+            console.error('Unsuccesfull login:', variables.email, error)
+        }
+    })

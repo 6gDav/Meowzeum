@@ -82,6 +82,7 @@ function ManageUserPage() {
             : `data:image/png;base64,${user.avatar}`
         : null;
 
+    const _queryClientProfileUpdate = useQueryClient()
     const updateProfile = useMutation(updateProfileMutation())
     const [_formError, setFormError] = useState<string | null>(null)
 

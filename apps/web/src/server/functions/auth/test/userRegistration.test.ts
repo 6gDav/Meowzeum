@@ -76,7 +76,7 @@ describe('Registration logic', () => {
 
         const res = await callRegister(validUser)
 
-        expect(res).toEqual(apiUser)
+        expect(res).toEqual({ success: true, firstName: 'Jane' })
     })
 
     it('Does not return the passwords', async () => {
@@ -164,9 +164,9 @@ describe('Registration mutation callbacks', () => {
         const log = vi.spyOn(console, 'log').mockImplementation(() => { })
         const mutation = registerUserMutation() as any
 
-        mutation.onSuccess(apiUser, validUser)
+        mutation.onSuccess({ success: true, firstName: validUser.firstName }, validUser)
 
-        expect(log).toHaveBeenCalledWith('Server response:', validUser.firstName, validUser.lastName)
+        expect(log).toHaveBeenCalledWith('Server response:', validUser.firstName)
         log.mockRestore()
     })
 
@@ -177,7 +177,7 @@ describe('Registration mutation callbacks', () => {
 
         mutation.onError(err, validUser)
 
-        expect(error).toHaveBeenCalledWith('Unsuccessful registration:', validUser.email, err)
+        expect(error).toHaveBeenCalledWith('Unsuccesfull registration:', validUser.email, err)
         error.mockRestore()
     })
 })

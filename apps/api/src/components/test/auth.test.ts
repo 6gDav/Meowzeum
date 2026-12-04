@@ -224,7 +224,7 @@ describe('POST /auth/login', () => {
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({
       success: true,
-      data: { firstName: 'Jane', lastName: 'Doe', email: 'jane.doe@company.com' }
+      data: { id: 3, firstName: 'Jane', lastName: 'Doe', email: 'jane.doe@company.com' }
     })
   })
 

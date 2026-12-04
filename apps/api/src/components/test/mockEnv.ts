@@ -13,7 +13,6 @@ if (typeof Bun === 'undefined') {
     configurable: true,
     value: {
       password: fakePassword,
-      env: process.env,
       file: () => ({ arrayBuffer: async () => new ArrayBuffer(4) }),
     },
   })

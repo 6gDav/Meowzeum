@@ -94,16 +94,22 @@ const Header = () => {
               Home
             </Link>
             <a
-              href="/pages/gallery"
+              href="#features"
               className="text-[#b45309] hover:text-[#d97706] font-medium text-sm transition-colors duration-200"
             >
-              Gallery
+              Features
             </a>
             <a
-              href="/pages/community"
+              href="#pricing"
               className="text-[#b45309] hover:text-[#d97706] font-medium text-sm transition-colors duration-200"
             >
-              Community
+              Pricing
+            </a>
+            <a
+              href="#about"
+              className="text-[#b45309] hover:text-[#d97706] font-medium text-sm transition-colors duration-200"
+            >
+              About
             </a>
           </nav>
 

@@ -11,7 +11,7 @@ catInfoDetailRouter.get('/get-a-cat-info-datail/get-all-names/', limiter(3), asy
 });
 
 catInfoDetailRouter.get('/get-a-cat-info-datail/get-all-properties/', limiter(3), async (c) => {
-  const catNames = Object.keys(catDatabase[0] ?? {});
+  const catNames = Object.keys(catDatabase[0]);
 
   return c.json(catNames);
 });
