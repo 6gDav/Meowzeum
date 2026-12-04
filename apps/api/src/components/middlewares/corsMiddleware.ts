@@ -6,7 +6,7 @@ export const publicCors = cors({
   allowMethods: ['GET'],
 })
 
-//Auth route cors
+//Auth route cors it is implemented but never used
 const PRODUCTION_ORIGIN = "https://meowzeum-henna.vercel.app";
 
 const LOCAL_ORIGIN_REGEX = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
