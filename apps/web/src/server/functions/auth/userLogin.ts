@@ -3,7 +3,6 @@ import { setResponseHeader } from '@tanstack/react-start/server'
 import { mutationOptions } from '@tanstack/react-query'
 import { LoginInputSchema, SessionJWTSchema, type LoginInput, type SessionJWT } from '@Meowzeum/shared-types'
 
-
 const loginUserFunc = createServerFn({ method: 'POST' })
     .validator((data: LoginInput) => LoginInputSchema.parse(data))
     .handler(async ({ data }): Promise<SessionJWT> => {
