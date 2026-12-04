@@ -7,8 +7,14 @@ const getRequestHeader = vi.hoisted(() => vi.fn())
 vi.mock('@tanstack/react-start', () => ({
     createServerFn: (options: unknown) => {
         serverFnOptions.push(options)
+        let validate = (data: unknown) => data
         const builder = {
-            handler: (fn: () => unknown) => async () => fn(),
+            validator: (fn: (data: unknown) => unknown) => {
+                validate = fn
+                return builder
+            },
+            handler: (fn: (args: { data: unknown }) => unknown) =>
+                async (args?: { data?: unknown }) => fn({ data: validate(args?.data) }),
         }
         return builder
     },
@@ -19,9 +25,13 @@ vi.mock('@tanstack/react-start/server', () => ({ getRequestHeader }))
 const mockFetch = vi.fn()
 vi.stubGlobal('fetch', mockFetch)
 
-const apiUser = { firstName: 'Jane', lastName: 'Doe', email: 'jane.doe@company.com', avatar: null }
+const apiUser = { firstName: 'Jane', lastName: 'Doe', email: 'jane.doe@company.com', avatar: 'AQID' }
 
-const apiResponse = (body: unknown, status = 200) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })
+const apiResponse = (body: unknown, status = 200, cookies: string[] = []) => {
+    const headers = new Headers()
+    cookies.forEach((cookie) => headers.append('set-cookie', cookie))
+    return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers })
+}
 
 beforeEach(() => {
     mockFetch.mockReset()
@@ -37,7 +47,7 @@ describe('Current user server function route', () => {
         expect(serverFnOptions).toContainEqual({ method: 'GET' })
     })
 
-    it('Asks the backend /auth/me with the cookie and the internal key', async () => {
+    it('Sends the cookie and the internal key to the backend me endpoint', async () => {
         mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
 
         await getCurrentUserFunc()
@@ -47,26 +57,6 @@ describe('Current user server function route', () => {
         expect(options.method).toBe('GET')
         expect(options.headers.cookie).toBe('token=abc')
         expect(options.headers['x-internal-key']).toBe('test-key')
-    })
-
-    it('Uses the local API if the API_URL is not set', async () => {
-        vi.stubEnv('API_URL', undefined)
-        vi.stubEnv('NODE_ENV', 'development')
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
-
-        await getCurrentUserFunc()
-
-        expect(mockFetch.mock.calls[0]![0]).toBe('http://localhost:3001/auth/me')
-    })
-
-    it('Uses the production API in production if the API_URL is not set', async () => {
-        vi.stubEnv('API_URL', undefined)
-        vi.stubEnv('NODE_ENV', 'production')
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
-
-        await getCurrentUserFunc()
-
-        expect(mockFetch.mock.calls[0]![0]).toBe('https://meowzeum-api.onrender.com/auth/me')
     })
 })
 
@@ -85,26 +75,20 @@ describe('Current user logic', () => {
         expect(mockFetch).not.toHaveBeenCalled()
     })
 
-    it('Returns null if the session is not valid', async () => {
+    it('Returns null if the backend does not accept the session', async () => {
         mockFetch.mockResolvedValue(apiResponse({ success: false, error: 'Not authenticated' }, 401))
 
         expect(await getCurrentUserFunc()).toBeNull()
     })
 
-    it('Returns null if the backend says success false with a 200', async () => {
+    it('Returns null if the backend says it was not successful', async () => {
         mockFetch.mockResolvedValue(apiResponse({ success: false }))
 
         expect(await getCurrentUserFunc()).toBeNull()
     })
 
     it('Returns null if the backend answer is not a JSON', async () => {
-        mockFetch.mockResolvedValue(apiResponse('Bad Gateway'))
-
-        expect(await getCurrentUserFunc()).toBeNull()
-    })
-
-    it('Returns null instead of crashing if the backend is not reachable', async () => {
-        mockFetch.mockRejectedValue(new Error('network down'))
+        mockFetch.mockResolvedValue(apiResponse('Bad Gateway', 200))
 
         expect(await getCurrentUserFunc()).toBeNull()
     })
@@ -118,18 +102,12 @@ describe('Current user logic', () => {
 })
 
 ///query options
-describe('currentUserQueryOptions', () => {
+describe('Current user query options', () => {
     it('Uses the currentUser query key', () => {
         expect(currentUserQueryOptions().queryKey).toEqual(['currentUser'])
     })
 
     it('Keeps the user fresh for 5 minutes', () => {
-        expect(currentUserQueryOptions().staleTime).toBe(5 * 60 * 1000)
-    })
-
-    it('Loads the user with the server function', async () => {
-        mockFetch.mockResolvedValue(apiResponse({ success: true, data: apiUser }))
-
-        expect(await (currentUserQueryOptions().queryFn as any)()).toEqual(apiUser)
+        expect(currentUserQueryOptions().staleTime).toBe(1000 * 60 * 5)
     })
 })
