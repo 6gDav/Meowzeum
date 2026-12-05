@@ -86,6 +86,7 @@ export default function Footer() {
                 <a className={linkClass} href="https://tanstack.com/start/latest" target="_blank" rel="noreferrer">TanStack Start (Meta Framework)</a>
                 <a className={linkClass} href="https://react.dev/" target="_blank" rel="noreferrer">React (Frontend)</a>
                 <a className={linkClass} href="https://hono.dev/" target="_blank" rel="noreferrer">Hono (Backend)</a>
+                <a className={linkClass} href="https://bun.com/" target="_blank" rel="noreferrer">Bun (Compiler)</a>
             </nav>
 
             <nav className="flex flex-col items-start gap-2">
