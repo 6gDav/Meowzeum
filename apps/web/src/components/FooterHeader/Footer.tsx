@@ -82,10 +82,10 @@ export default function Footer() {
 
             <nav className="flex flex-col items-start gap-2">
                 <h6 className={titleClass}>Programming Tools</h6>
-                <a className={linkClass} href="https://tailwindcss.com/" target="_blank" rel="noreferrer">Design (Tailwind CSS)</a>
-                <a className={linkClass} href="https://tanstack.com/start/latest" target="_blank" rel="noreferrer">Meta Framework (TanStack Start)</a>
-                <a className={linkClass} href="https://react.dev/" target="_blank" rel="noreferrer">Frontend (React)</a>
-                <a className={linkClass} href="https://hono.dev/" target="_blank" rel="noreferrer">Backend (Hono)</a>
+                <a className={linkClass} href="https://tailwindcss.com/" target="_blank" rel="noreferrer">Tailwind CSS (Design)</a>
+                <a className={linkClass} href="https://tanstack.com/start/latest" target="_blank" rel="noreferrer">TanStack Start (Meta Framework)</a>
+                <a className={linkClass} href="https://react.dev/" target="_blank" rel="noreferrer">React (Frontend)</a>
+                <a className={linkClass} href="https://hono.dev/" target="_blank" rel="noreferrer">Hono (Backend)</a>
             </nav>
 
             <nav className="flex flex-col items-start gap-2">
