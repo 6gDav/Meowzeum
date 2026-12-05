@@ -87,6 +87,7 @@ export default function Footer() {
                 <a className={linkClass} href="https://react.dev/" target="_blank" rel="noreferrer">React (Frontend)</a>
                 <a className={linkClass} href="https://hono.dev/" target="_blank" rel="noreferrer">Hono (Backend)</a>
                 <a className={linkClass} href="https://bun.com/" target="_blank" rel="noreferrer">Bun (Compiler)</a>
+                <a className={linkClass} href="https://github.com/6gDav/GetACat_Frontend" target="_blank" rel="noreferrer">6gDav/GetACat</a>
             </nav>
 
             <nav className="flex flex-col items-start gap-2">
