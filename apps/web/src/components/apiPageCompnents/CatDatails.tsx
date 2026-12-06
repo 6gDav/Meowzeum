@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { API_URL } from './apiurl'
 
 interface CatDetailsData {
   id: string
@@ -42,7 +43,7 @@ function CatDetails() {
       setNamesError(null)
 
       try {
-        const response = await fetch('http://localhost:3001/get-a-cat-info-datail/get-all-names/', {
+        const response = await fetch(`${API_URL}/get-a-cat-info-datail/get-all-names/`, {
           signal: controller.signal,
         })
 
@@ -89,7 +90,7 @@ function CatDetails() {
 
       try {
         const response = await fetch(
-          `http://localhost:3001/get-a-cat-info/${encodeURIComponent(selectedCat)}`,
+          `${API_URL}/${encodeURIComponent(selectedCat)}`,
           { signal: controller.signal },
         )
 
