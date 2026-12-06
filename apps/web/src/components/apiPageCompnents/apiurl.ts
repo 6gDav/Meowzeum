@@ -1,0 +1,1 @@
+export const API_URL = "https://meowzeum-api.onrender.com"
