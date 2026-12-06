@@ -113,11 +113,11 @@ const Header = () => {
               Home
             </Link>
             <Link
-              to="/pages/gallery"
+              to="/pages/api"
               activeProps={ACTIVE_LINK_PROPS}
               className={`px-3 py-2 text-sm ${BASE_LINK_CLASSES}`}
             >
-              Gallery
+              API
             </Link>
             <Link
               to="/pages/community"
@@ -176,7 +176,7 @@ const Header = () => {
               Home
             </Link>
             <Link
-              to="/pages/gallery"
+              to="/pages/api"
               onClick={closeMobileMenu}
               activeProps={ACTIVE_LINK_PROPS}
               className={`px-3 py-2 text-sm ${BASE_LINK_CLASSES}`}

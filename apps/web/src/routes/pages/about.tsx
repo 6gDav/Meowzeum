@@ -24,13 +24,14 @@ function About() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/pages/gallery"
+                to="/pages/community"
                 className="rounded-full bg-[#d97706] px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-[#b45309]/15 transition hover:-translate-y-0.5 hover:bg-[#b45309]"
               >
                 Explore the collection
               </Link>
               <Link
                 to="/pages/auth"
+                hash="registration"
                 className="rounded-full border border-[#d97706]/30 bg-[#fffaf0] px-6 py-3 text-sm font-extrabold text-[#9a4f0a] transition hover:border-[#d97706]/60"
               >
                 Join the Meowzeum

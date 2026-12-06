@@ -25,6 +25,7 @@ function Home() {
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
           <Link
             to="/pages/auth"
+            hash="registration"
             className="rounded-full border border-[#d97706]/40 bg-white/70 px-6 py-3 text-sm font-extrabold text-[#b45309] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
           >
             Join the Meowzeum
@@ -33,24 +34,22 @@ function Home() {
 
         <section className="mx-auto mt-16 grid w-full max-w-2xl gap-4 sm:mt-24 sm:grid-cols-2">
           <Link
-            to="/pages/gallery"
+            to="/pages/community"
             className="flex flex-col items-center rounded-3xl border border-[#d97706]/20 bg-white/70 p-6 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
           >
             <span className="mb-3 grid size-12 place-items-center rounded-full bg-[#fffaf0] text-2xl">
               🖼️
             </span>
             <h2 className="font-serif text-lg font-bold text-[#713f12]">
-              Browse the gallery
+              Browse the Community
             </h2>
             <p className="mt-2 text-sm leading-6 text-stone-600">
               A growing collection of cats, one lovely photo at a time.
             </p>
           </Link>
 
-          <a
-            href="https://meowzeum-api.onrender.com/"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/pages/api"
             className="flex flex-col items-center rounded-3xl border border-[#d97706]/20 bg-white/70 p-6 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
           >
             <span className="mb-3 grid size-12 place-items-center rounded-full bg-[#fffaf0] text-2xl">
@@ -62,7 +61,7 @@ function Home() {
             <p className="mt-2 text-sm leading-6 text-stone-600">
               Fetch Meowzeum cats in your own projects.
             </p>
-          </a>
+          </Link>
         </section>
       </main>
     </div>
