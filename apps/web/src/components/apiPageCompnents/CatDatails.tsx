@@ -90,7 +90,7 @@ function CatDetails() {
 
       try {
         const response = await fetch(
-          `${API_URL}/${encodeURIComponent(selectedCat)}`,
+          `${API_URL}/get-a-cat-info/${encodeURIComponent(selectedCat)}`,
           { signal: controller.signal },
         )
 
