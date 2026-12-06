@@ -50,7 +50,7 @@ function Api() {
             }
 
             try {
-                const response = await fetch(API_URL, { signal: controller.signal })
+                const response = await fetch(`${API_URL}/get-a-cat-image`, { signal: controller.signal })
 
                 if (!response.ok) {
                     throw new Error(`The cat image service returned ${response.status}.`)

@@ -1,1 +1,1 @@
-export const API_URL = "https://meowzeum-api.onrender.com/get-a-cat-image"
+export const API_URL = "https://meowzeum-api.onrender.com"
