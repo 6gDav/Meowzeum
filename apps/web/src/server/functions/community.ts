@@ -69,6 +69,9 @@ async function requestApi<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers)
   const cookie = getRequestHeader('cookie')
   if (cookie) headers.set('Cookie', cookie)
+  if (process.env.INTERNAL_API_KEY) {
+    headers.set('x-internal-key', process.env.INTERNAL_API_KEY)
+  }
 
   const response = await fetch(`${apiBaseUrl}${path}`, { ...init, headers })
   const result = await response.json() as T & ApiError
@@ -81,7 +84,7 @@ async function requestApi<T>(path: string, init?: RequestInit): Promise<T> {
   return result
 }
 
-class CommunityUnauthenticatedError extends Error {}
+class CommunityUnauthenticatedError extends Error { }
 
 const getCommunitySession = createServerFn({ method: 'GET' }).handler(async () => {
   if (!getRequestHeader('cookie')) return { user: null }
@@ -90,7 +93,7 @@ const getCommunitySession = createServerFn({ method: 'GET' }).handler(async () =
     const result = await requestApi<{
       success: boolean
       data?: CommunityUser
-    }>('/me')
+    }>('/auth/me')
     return { user: result.success ? result.data ?? null : null }
   } catch (error) {
     if (error instanceof CommunityUnauthenticatedError) return { user: null }
@@ -152,22 +155,22 @@ const setCommunityPostLike = createServerFn({ method: 'POST' }).validator((data:
 
 // ez is
 const deleteCommunityPost = createServerFn({ method: 'POST' }).validator((data: LikeRequest) => data).handler(async ({ data }) => {
-    return requestApi<{ liked: boolean; likeCount: number }>(`/community/posts/${encodeURIComponent(data.postId)}`, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' }
-    })
+  return requestApi<{ liked: boolean; likeCount: number }>(`/community/posts/${encodeURIComponent(data.postId)}`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' }
+  })
 })
 
 // ez is
 const editCommunityPostCaption = createServerFn({ method: 'POST' }).validator((data: EditCaptionRequest) => data).handler(async ({ data }) => {
-    return requestApi<{ message: string; caption: string; post: { id: number; caption: string } }>(
-        `/community/posts/${encodeURIComponent(data.postId)}/caption`,
-        {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ caption: data.caption }),
-        },
-    )
+  return requestApi<{ message: string; caption: string; post: { id: number; caption: string } }>(
+    `/community/posts/${encodeURIComponent(data.postId)}/caption`,
+    {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ caption: data.caption }),
+    },
+  )
 })
 
 export { createCommunityPost, editCommunityPostCaption, getCommunityPage, getCommunitySession, setCommunityPostLike, deleteCommunityPost }
