@@ -14,6 +14,7 @@ import { Route as PagesAboutRouteImport } from './routes/pages/about'
 import { Route as PagesApiRouteImport } from './routes/pages/api'
 import { Route as PagesAuthRouteImport } from './routes/pages/auth'
 import { Route as PagesCommunityRouteImport } from './routes/pages/community'
+import { Route as PagesGetacatRouteImport } from './routes/pages/getacat'
 import { Route as PagesProfileRouteImport } from './routes/pages/profile'
 import { Route as PagesWelcomePageRouteImport } from './routes/pages/welcomePage'
 
@@ -42,6 +43,11 @@ const PagesCommunityRoute = PagesCommunityRouteImport.update({
   path: '/pages/community',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesGetacatRoute = PagesGetacatRouteImport.update({
+  id: '/pages/getacat',
+  path: '/pages/getacat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesProfileRoute = PagesProfileRouteImport.update({
   id: '/pages/profile',
   path: '/pages/profile',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/pages/api': typeof PagesApiRoute
   '/pages/auth': typeof PagesAuthRoute
   '/pages/community': typeof PagesCommunityRoute
+  '/pages/getacat': typeof PagesGetacatRoute
   '/pages/profile': typeof PagesProfileRoute
   '/pages/welcomePage': typeof PagesWelcomePageRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/pages/api': typeof PagesApiRoute
   '/pages/auth': typeof PagesAuthRoute
   '/pages/community': typeof PagesCommunityRoute
+  '/pages/getacat': typeof PagesGetacatRoute
   '/pages/profile': typeof PagesProfileRoute
   '/pages/welcomePage': typeof PagesWelcomePageRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/pages/api': typeof PagesApiRoute
   '/pages/auth': typeof PagesAuthRoute
   '/pages/community': typeof PagesCommunityRoute
+  '/pages/getacat': typeof PagesGetacatRoute
   '/pages/profile': typeof PagesProfileRoute
   '/pages/welcomePage': typeof PagesWelcomePageRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/pages/api'
     | '/pages/auth'
     | '/pages/community'
+    | '/pages/getacat'
     | '/pages/profile'
     | '/pages/welcomePage'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/pages/api'
     | '/pages/auth'
     | '/pages/community'
+    | '/pages/getacat'
     | '/pages/profile'
     | '/pages/welcomePage'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/pages/api'
     | '/pages/auth'
     | '/pages/community'
+    | '/pages/getacat'
     | '/pages/profile'
     | '/pages/welcomePage'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   PagesApiRoute: typeof PagesApiRoute
   PagesAuthRoute: typeof PagesAuthRoute
   PagesCommunityRoute: typeof PagesCommunityRoute
+  PagesGetacatRoute: typeof PagesGetacatRoute
   PagesProfileRoute: typeof PagesProfileRoute
   PagesWelcomePageRoute: typeof PagesWelcomePageRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesCommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pages/getacat': {
+      id: '/pages/getacat'
+      path: '/pages/getacat'
+      fullPath: '/pages/getacat'
+      preLoaderRoute: typeof PagesGetacatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/profile': {
       id: '/pages/profile'
       path: '/pages/profile'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   PagesApiRoute: PagesApiRoute,
   PagesAuthRoute: PagesAuthRoute,
   PagesCommunityRoute: PagesCommunityRoute,
+  PagesGetacatRoute: PagesGetacatRoute,
   PagesProfileRoute: PagesProfileRoute,
   PagesWelcomePageRoute: PagesWelcomePageRoute,
 }
