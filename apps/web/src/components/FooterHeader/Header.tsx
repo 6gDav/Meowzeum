@@ -120,6 +120,13 @@ const Header = () => {
               API
             </Link>
             <Link
+              to="/pages/getacat"
+              activeProps={ACTIVE_LINK_PROPS}
+              className={`px-3 py-2 text-sm ${BASE_LINK_CLASSES}`}
+            >
+              Get a Cat
+            </Link>
+            <Link
               to="/pages/community"
               activeProps={ACTIVE_LINK_PROPS}
               className={`px-3 py-2 text-sm ${BASE_LINK_CLASSES}`}
