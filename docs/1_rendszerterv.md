@@ -128,3 +128,9 @@ A tábla a felhasználók által a bejegyzésekre leadott kedveléseket (*like*-
 | `visitor_id` | `INTEGER` (`FK -> users(id) ON DELETE CASCADE`) | A kedvelő felhasználó azonosítója (`fk_cat_post_likes_visitor_id_users_id_fk`). |
 | `created_at` | `TEXT NOT NULL DEFAULT CURRENT_DATE` | A kedvelés rögzítésének időpontja. |
 | *Megszorítás* | `PRIMARY KEY (post_id, visitor_id)` (`cat_post_likes_pk`) | Adatbázis-szinten garantálja, hogy egy felhasználó egy adott bejegyzést legfeljebb egyszer kedvelhessen. |
+
+## 5. Rendszerarchitektúra és Komponens-diagram
+
+<p align="center">
+    <img src="./6gDav-Meowzeum-diagram.png" alt="Meowzeum Logo" >
+</p>
